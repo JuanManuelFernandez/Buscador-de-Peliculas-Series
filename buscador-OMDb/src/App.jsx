@@ -26,10 +26,24 @@ function App() {
 
   return (
     <>
-      <input value={busqueda} onChange={(e) => setBusqueda(e.target.value)}></input>
-      <button onClick={buscar}>Buscar</button>
-      <img src={pelicula?.Poster}></img>
-      <span>Nombre: {pelicula?.Title}</span>
+    <section className='ContenedorMain'>
+      <nav className='NavBar'>
+        <input className='Buscador' placeholder='Titulo...' value={busqueda} onChange={(e) => setBusqueda(e.target.value)}></input>
+        <button className='BtnBuscar' onClick={buscar}>Buscar</button>
+      </nav>
+
+      <div className='ContenedorPelicula'>
+        <div className='ContenedorPoster'>
+          <span className='SpanTitulo'>{pelicula?.Title}</span>
+          <span className='SpanDato'>{pelicula?.Year}</span>
+          <img className='Poster' src={pelicula?.Poster}></img>
+        </div>
+        <div className='ContenedorDatos'>
+          <span className='SpanDato'>Director: <br></br> {pelicula?.Director}</span>
+          <span className='SpanDato'>Actores: <br></br>{pelicula?.Actors}</span>
+        </div>
+      </div>
+    </section>
     </>
   )
 }

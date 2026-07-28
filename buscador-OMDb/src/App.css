@@ -1,0 +1,81 @@
+body {
+  margin: 0;
+  background-color: #222;
+}
+
+.ContenedorMain {
+  display: flex;
+  flex-direction: column;
+}
+
+.NavBar{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 50px;
+  background-color: #0000006e;
+  gap: 10px;
+  padding: 10px;
+}
+
+.Buscador {
+  display: flex;
+  font-size: 1.3rem;
+  color: #afafaf;
+  border: 3px solid #afafaf;
+  border-radius: 5px;
+  background-color: #222;
+  width: 400px;
+  height: 40px;
+}
+
+.BtnBuscar {
+  width: 100px;
+  height: 50px;
+  border: 3px solid #afafaf;
+  border-radius: 5px;
+  color: #afafaf;
+  background-color: #25272C;
+  cursor: pointer;
+}
+
+.ContenedorPelicula{
+  display: flex;
+  justify-content: center;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 50px;
+  gap: 100px;
+}
+
+.ContenedorPoster span:nth-child(2n) {
+  font-size: 1.2rem;
+  color: #888888;
+}
+
+.ContenedorPoster {
+  display: flex;
+  flex-direction: column;
+}
+
+.Poster {
+  width: 400px;
+  height: 600px;
+}
+
+.ContenedorDatos {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.SpanTitulo {
+  color: #ffff;
+  font-size: 3.5rem;
+}
+
+.SpanDato {
+  font-size: 1.5rem; 
+  color: #ffff;
+}

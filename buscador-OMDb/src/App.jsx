@@ -81,6 +81,8 @@ function App() {
     buscar()
   }, [])
 
+  const generos = pelicula?.Genre?.split(",") || []
+
   return (
     <>
     <section className='ContenedorMain'>
@@ -90,10 +92,23 @@ function App() {
       </nav>
 
       <div className='ContenedorPelicula'>
-        <div className='ContenedorPoster'>
-          <span className='SpanTitulo'>{pelicula?.Title}</span>
-          <span>{pelicula?.Year + " - " + pelicula?.Runtime}</span>
-          <img className='Poster' src={pelicula?.Poster}></img>
+        <div className='ContenedorSuperior'>
+          <div className='ContenedorPoster'>
+            <span className='SpanTitulo'>{pelicula?.Title}</span>
+            <span>{pelicula?.Year + " - " + pelicula?.Runtime}</span>
+            <img className='Poster' src={pelicula?.Poster}></img>
+            <div className='ContenedorGeneros'>
+              {generos.map((genero, index) =>(
+                <span key={index} className='GeneroTag'>
+                  {genero.trim()}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className='ContenedorTrailer'>
+            <p>Este es un párrafo de ejemplo que cuenta una historia muy simple sobre la vida,<br></br> el tiempo y el movimiento de las cosas en la tierra. Cada mañana, <br></br>el sol sale por el este y da luz a los campos verdes. <br></br>Los animales despiertan con el sonido del viento y buscan su comida cerca del río azul. <br></br>Las personas caminan por los senderos de tierra para llegar a sus trabajos en el pueblo cercano. <br></br>El mundo sigue su marcha sin parar, un día tras otro, con calma y orden.</p>
+          </div>
+
         </div>
         <div className='ContenedorDatos'>
           <p className='Plot'>{pelicula?.Plot}</p>

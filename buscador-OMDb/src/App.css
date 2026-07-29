@@ -48,8 +48,16 @@ body {
   justify-content: center;
   flex-direction: column;
   align-items: center;
-  margin-top: 50px;
+  margin-top: 40px;
   gap: 50px;
+}
+
+.ContenedorSuperior {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-right: 100px;
+  gap: 20px;
 }
 
 .ContenedorPoster span:nth-child(2n) {
@@ -60,21 +68,39 @@ body {
 .ContenedorPoster {
   display: flex;
   flex-direction: column;
-  margin-right: 800px;
   gap: 5px;
 }
-
-.Poster {
-  width: 400px;
-  height: 600px;
-  border-radius: 15px;
-}
-
 
 .SpanTitulo {
   color: #ffff;
   font-size: 2.5rem;
   width: 400px;
+}
+
+.Poster {
+  width: 350px;
+  height: 550px;
+  border-radius: 15px;
+}
+
+.ContenedorGeneros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.GeneroTag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffff;
+  font-size: 1.2rem;
+  border: 1px solid #ffff;
+  border-radius: 10px;
+  width: 150px;
+  height: 30px;
+
 }
 
 

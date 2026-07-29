@@ -1,6 +1,9 @@
 body {
   margin: 0;
   background-color: #222;
+  min-height: 100vh;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .ContenedorMain {
@@ -43,10 +46,10 @@ body {
 .ContenedorPelicula{
   display: flex;
   justify-content: center;
-  flex-direction: row;
+  flex-direction: column;
   align-items: center;
   margin-top: 50px;
-  gap: 100px;
+  gap: 50px;
 }
 
 .ContenedorPoster span:nth-child(2n) {
@@ -57,12 +60,23 @@ body {
 .ContenedorPoster {
   display: flex;
   flex-direction: column;
+  margin-right: 800px;
+  gap: 5px;
 }
 
 .Poster {
   width: 400px;
   height: 600px;
+  border-radius: 15px;
 }
+
+
+.SpanTitulo {
+  color: #ffff;
+  font-size: 2.5rem;
+  width: 400px;
+}
+
 
 .ContenedorDatos {
   display: flex;
@@ -70,12 +84,17 @@ body {
   gap: 20px;
 }
 
-.SpanTitulo {
+.Plot {
+  font-size: 1.5rem;
   color: #ffff;
-  font-size: 3.5rem;
+  width: 1200px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ffff;
 }
 
 .SpanDato {
   font-size: 1.5rem; 
   color: #ffff;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ffff;
 }

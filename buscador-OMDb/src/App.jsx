@@ -109,8 +109,15 @@ function App() {
     <>
     <section className='ContenedorMain'>
       <nav className='NavBar'>
-        <input className='Buscador' placeholder='Titulo...' value={busqueda} onChange={(e) => setBusqueda(e.target.value)}></input>
-        <button className='BtnBuscar' onClick={buscar}>Buscar</button>
+        <div className='WrapperBuscador'>
+          <input
+            className='Buscador'
+            placeholder='Titulo...'
+            value={busqueda}
+            onChange={(e) => setBusqueda(e.target.value)}
+          />
+          <button className='BtnBuscar' onClick={buscar}>Buscar</button>
+        </div>
       </nav>
 
       <div className='ContenedorPelicula'>

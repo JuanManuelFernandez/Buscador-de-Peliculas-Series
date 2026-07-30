@@ -1,7 +1,11 @@
 body {
+  display: flex;
+  justify-content: center;
   margin: 0;
-  background-color: #222;
+  padding: 0;
+  background-color: #0A192F;
   min-height: 100vh;
+  width: 100%;
   background-repeat: no-repeat;
   background-size: cover;
 }
@@ -9,6 +13,7 @@ body {
 .ContenedorMain {
   display: flex;
   flex-direction: column;
+  width: 100%;
 }
 
 .NavBar{
@@ -17,30 +22,68 @@ body {
   align-items: center;
   width: 100%;
   height: 50px;
-  background-color: #0000006e;
+  border-radius: 30px;
+  background-color: #2A3B4C;
   gap: 10px;
   padding: 10px;
+}
+
+.WrapperBuscador {
+  position: relative;
+  width: 400px;
+  height: 40px;
 }
 
 .Buscador {
   display: flex;
   font-size: 1.3rem;
   color: #afafaf;
-  border: 3px solid #afafaf;
+  border: 3px solid #F4C430;;
   border-radius: 5px;
-  background-color: #222;
-  width: 400px;
-  height: 40px;
+  background-color: #2A3B4C;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 20px;
 }
 
 .BtnBuscar {
+  position: absolute;
+  top: 55%;
+  right: 2px;
+  transform: translateY(-50%);
   width: 100px;
-  height: 50px;
-  border: 3px solid #afafaf;
-  border-radius: 5px;
-  color: #afafaf;
-  background-color: #25272C;
+  height: 40px;
+  border: none;
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
+  color: #F4C430;
+  border: 3px solid #F4C430;
+  background-color: #2A3B4C;
   cursor: pointer;
+  transition: color 0.3s ease;
+  z-index: 1;
+}
+
+.BtnBuscar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%; 
+  height: 100%;
+  color: #1F2329;
+  background-color: #F4C430; 
+  transition: width 0.3s ease; 
+  z-index: -1;
+}
+
+.BtnBuscar:hover::before {
+  width: 100%; 
+}
+
+.BtnBuscar:hover {
+  color: #1F2329;
 }
 
 .ContenedorPelicula{
@@ -71,8 +114,7 @@ body {
 }
 
 .SpanTitulo {
-  width: 11ch;
-  color: #ffff;
+  color: #F5F5F5;
   font-size: 2.5rem;
   word-wrap: break-word;
 }
@@ -82,6 +124,7 @@ body {
   width: 350px;
   height: 550px;
   border-radius: 15px;
+  border: 10px solid #9CA3AF;
 }
 
 .ContenedorTrailer,
@@ -102,16 +145,15 @@ body {
   flex-direction: column;
 }
 
-
-.ContenedorPoster span:nth-child(2n) {
+.TituloPoster span:nth-child(2n) {
   font-size: 1.2rem;
-  color: #888888;
+  color: #9CA3AF;
 }
 
 .IframeTrailer{
   flex-shrink: 0;  
   width: 800px;
-  height: 550px;
+  height: 570px;
   border-radius: 15px;
 }
 
@@ -126,18 +168,22 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffff;
+  color: #F4C430;
+  background-color: #2A3B4C;
   font-size: 1.2rem;
-  border: 1px solid #ffff;
+  border: 4px solid #F4C430;
   border-radius: 10px;
   width: 150px;
-  height: 30px;
-
+  height: 40px;
 }
 
 .ContenedorDatos {
   display: flex;
   flex-direction: column;
+  border: none;
+  border-radius: 15px;
+  background-color: #2A3B4C;
+  padding: 20px;
   gap: 20px;
 }
 

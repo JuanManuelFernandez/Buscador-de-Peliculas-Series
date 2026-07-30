@@ -51,11 +51,13 @@ import './App.css'
 
 function App() {
   const [pelicula, setPelicula] = useState(null)
+  const [trailerID, setTrailerID] = useState(null)
   const [busqueda, setBusqueda] = useState('Obsession')
   const [cargando, setCargando] = useState(false)
   const [error, setError] = useState(null)
 
   const apiKey = import.meta.env.VITE_OMDB_API_KEY
+  const youtubeKey = import.meta.env.VITE_YOUTUBE_API_KEY
 
   const buscar = async() => {
     try{
@@ -67,14 +69,34 @@ function App() {
       if(data.Response === "False"){
         setError(data.Error)
         setPelicula(null)
+        setTrailerID(null)
       }else {
         setPelicula(data)
+        buscarTrailer(data.Title)
       }
     }
     catch {
       console.log("Error en la busqueda")
     }
     setCargando(false)
+  }
+
+  const buscarTrailer = async (titulo) => {
+    try {
+      const res = await fetch(`
+        https://www.googleapis.com/youtube/v3/search?part=snippet&q=${encodeURIComponent(titulo + " trailer")}&key=${youtubeKey}&type=video`
+      )
+      const data = await res.json()
+      const trailer = data.items.find(item =>
+        item.snippet.title.toLowerCase().includes("trailer")
+      )
+      if(trailer){
+        setTrailerID(trailer.id.videoId)
+      }
+    }
+    catch {
+      console.log("Error al encontrar el trailer")
+    }
   }
 
   useEffect(() => {
@@ -93,22 +115,34 @@ function App() {
 
       <div className='ContenedorPelicula'>
         <div className='ContenedorSuperior'>
-          <div className='ContenedorPoster'>
+          <div className='TituloPoster'>
             <span className='SpanTitulo'>{pelicula?.Title}</span>
             <span>{pelicula?.Year + " - " + pelicula?.Runtime}</span>
-            <img className='Poster' src={pelicula?.Poster}></img>
-            <div className='ContenedorGeneros'>
-              {generos.map((genero, index) =>(
-                <span key={index} className='GeneroTag'>
-                  {genero.trim()}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className='ContenedorTrailer'>
-            <p>Este es un párrafo de ejemplo que cuenta una historia muy simple sobre la vida,<br></br> el tiempo y el movimiento de las cosas en la tierra. Cada mañana, <br></br>el sol sale por el este y da luz a los campos verdes. <br></br>Los animales despiertan con el sonido del viento y buscan su comida cerca del río azul. <br></br>Las personas caminan por los senderos de tierra para llegar a sus trabajos en el pueblo cercano. <br></br>El mundo sigue su marcha sin parar, un día tras otro, con calma y orden.</p>
           </div>
 
+          <img className='Poster' src={pelicula?.Poster}></img>
+
+          {trailerID ? (
+            <div className="ContenedorTrailer">
+              <iframe
+                className='IframeTrailer'
+                src={`https://www.youtube.com/embed/${trailerID}`}
+                title="Trailer"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              ></iframe>
+            </div>
+          ) : (
+            <p className="NoTrailer">Trailer no disponible</p>
+          )}
+        </div>
+        <div className='ContenedorGeneros'>
+          {generos.map((genero, index) =>(
+            <span key={index} className='GeneroTag'>
+              {genero.trim()}
+            </span>
+          ))}
         </div>
         <div className='ContenedorDatos'>
           <p className='Plot'>{pelicula?.Plot}</p>

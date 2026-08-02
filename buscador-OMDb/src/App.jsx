@@ -55,6 +55,7 @@ function App() {
   const [busqueda, setBusqueda] = useState('Obsession')
   const [cargando, setCargando] = useState(false)
   const [error, setError] = useState(null)
+  const [plotTraducido, setPlotTraducido] = useState(null)
 
   const apiKey = import.meta.env.VITE_OMDB_API_KEY
   const youtubeKey = import.meta.env.VITE_YOUTUBE_API_KEY
@@ -70,9 +71,11 @@ function App() {
         setError(data.Error)
         setPelicula(null)
         setTrailerID(null)
+        setPlotTraducido(null)
       }else {
         setPelicula(data)
         buscarTrailer(data.Title)
+        traducirPlot(data.Plot)
       }
     }
     catch {
@@ -96,6 +99,17 @@ function App() {
     }
     catch {
       console.log("Error al encontrar el trailer")
+    }
+  }
+
+  const traducirPlot = async (plot) => {
+    try {
+      const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(plot)}&langpair=en|es`)
+      const data = await res.json()
+      setPlotTraducido(data.responseData.translatedText)
+    }
+    catch {
+      console.log("Error al traducir la sinopsis")
     }
   }
 
@@ -152,7 +166,7 @@ function App() {
           ))}
         </div>
         <div className='ContenedorDatos'>
-          <p className='Plot'>{pelicula?.Plot}</p>
+          <p className='Plot'>{plotTraducido}</p>
           <span className='SpanDato'>Director {pelicula?.Director}</span>
           <span className='SpanDato'>Guionista {pelicula?.Writer}</span>
           <span className='SpanDato'>Actores {pelicula?.Actors}</span>

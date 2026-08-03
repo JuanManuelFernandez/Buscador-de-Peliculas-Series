@@ -1,6 +1,7 @@
 body {
   display: flex;
   justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
   margin: 0;
   padding: 0;
   background-color: #0A192F;
@@ -20,6 +21,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
+  margin-top: 5px;
   width: 100%;
   height: 70px;
   border-radius: 30px;
@@ -40,6 +42,7 @@ body {
 
 .Buscador {
   display: flex;
+  font-family: 'Bebas Neue', sans-serif;
   font-size: 1.3rem;
   color: #afafaf;
   border: 3px solid #F4C430;
@@ -53,6 +56,8 @@ body {
 
 .BtnBuscar {
   position: relative;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
   width: 100px;
   height: 45px;
   border: none;
@@ -217,6 +222,10 @@ body {
   color: #ffff;
   padding-bottom: 10px;
   border-bottom: 1px solid #ffff;
+}
+
+.Dato {
+  color: #F4C430;
 }
 
 @media (max-width: 1200px) {

@@ -113,6 +113,7 @@ function App() {
     }
   }
 
+
   useEffect(() => {
     buscar()
   }, [])
@@ -167,9 +168,9 @@ function App() {
         </div>
         <div className='ContenedorDatos'>
           <p className='Plot'>{plotTraducido}</p>
-          <span className='SpanDato'>Director {pelicula?.Director}</span>
-          <span className='SpanDato'>Guionista {pelicula?.Writer}</span>
-          <span className='SpanDato'>Actores {pelicula?.Actors}</span>
+          <span className='SpanDato'>Director <span className='Dato'>{pelicula?.Director}</span></span>
+          <span className='SpanDato'>Guionista <span className='Dato'>{pelicula?.Writer}</span></span>
+          <span className='SpanDato'>Actores <span className='Dato'>{pelicula?.Actors}</span></span>
         </div>
       </div>
     </section>
